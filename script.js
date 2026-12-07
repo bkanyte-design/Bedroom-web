@@ -1,13 +1,13 @@
 (() => {
 'use strict';
 
-// ---------- settings (exact) ----------
+// ---------- settings ----------
 const SIM_RES        = 224;    // sim height in texels
 const INK_RES        = 448;    // ink height in texels
 const PRESSURE_ITERS = 14;     // pressure cleared each frame
 const SPRING_K       = 30;     // critically damped, 1/s
 const BRUSH_RADIUS   = 0.022;  // fraction of screen height
-const VEL_SCALE      = 6400;   // (move px / screen px) * 6400 -> sim texels/frame
+const VEL_SCALE      = 1200;   // brush push strength (higher = more swirl)
 const INK_ADD        = 1.0;    // per frame
 const INK_CAP        = 4.0;
 const INK_FADE       = 0.986;  // per frame
@@ -47,7 +47,7 @@ void main(){
   float d = capsule(p, uA, uB);
   float m = 1.0 - smoothstep(uRadius*0.55, uRadius, d);
   vec4 c = texture(uSrc, vUv);
-  if (uMode==0) { c.xy += uValue.xy * m; }                 // velocity
+  if (uMode==0) { c.xy = mix(c.xy, uValue.xy, m); }       // velocity
   else          { c.x = min(c.x + uValue.x*m, max(c.x,uCap)); } // ink
   o = c;
 }`,
