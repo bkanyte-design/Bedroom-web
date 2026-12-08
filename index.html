@@ -3,12 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lamp — fluid reveal</title>
+  <title>Lume — lamps</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <canvas id="c"></canvas>
   <video id="v" src="lamp.mp4" muted loop playsinline autoplay preload="auto"></video>
+
+  <header class="nav">
+    <nav class="nav-left">
+      <a href="#">Catalog</a>
+      <a href="#">Contacts</a>
+      <a href="#">Sale</a>
+    </nav>
+
+    <a href="#" class="logo">lume</a>
+
+    <nav class="nav-right">
+      <a href="#" class="text-link">Delivery</a>
+      <a href="#" class="text-link">About Us</a>
+      <a href="#" class="icon" aria-label="Favorites">
+        <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+      </a>
+      <a href="#" class="icon" aria-label="Cart">
+        <svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+      </a>
+      <a href="#" class="icon" aria-label="Account">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <a href="#" class="shop-now">Shop Now <span>→</span></a>
+
   <script src="script.js"></script>
 </body>
 </html>
